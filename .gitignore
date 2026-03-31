@@ -5,3 +5,9 @@ dist/
 __pycache__/
 *.pyc
 *.log
+build/
+coverage/
+.DS_Store
+*.swp
+.vscode/
+.idea/
