@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-sdk"
+version = "0.1.0"
+description = "Python SDK for NEXUS event emission"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.32.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nexus_sdk*"]

@@ -1,0 +1,33 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# This hook ensures commit messages follow the pattern:
+# type(scope): subject
+# 
+# Examples:
+#   feat(orchestrator): add scheduling domain
+#   fix(event-gateway): handle duplicate events
+#   docs: update API reference
+#   refactor(contracts): simplify schema validation
+
+COMMIT_MSG_FILE=$1
+COMMIT_SOURCE=$2
+
+# Skip for merge commits, squash, etc.
+if [ "$COMMIT_SOURCE" = "merge" ] || [ "$COMMIT_SOURCE" = "squash" ]; then
+  exit 0
+fi
+
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+
+# Pattern: type(optional-scope): message
+# where type is one of: feat, fix, docs, style, refactor, perf, test, chore
+if ! echo "$COMMIT_MSG" | grep -E "^(feat|fix|docs|style|refactor|perf|test|chore)(\(.+\))?: " > /dev/null; then
+  echo "❌ Commit message does not follow the conventional commits format"
+  echo ""
+  echo "Expected format: type(scope): subject"
+  echo "Example: feat(orchestrator): add scheduling domain"
+  echo ""
+  echo "Types: feat, fix, docs, style, refactor, perf, test, chore"
+  exit 1
+fi

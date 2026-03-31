@@ -1,0 +1,22 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "Running pre-commit checks..."
+
+# Run linter
+npm run lint:fix --silent
+
+# Run formatter
+npm run format --silent
+
+# Check that formatting is correct
+npm run format:check --silent
+if [ $? -ne 0 ]; then
+  echo "❌ Code formatting check failed. Run 'npm run format' to fix."
+  exit 1
+fi
+
+# Add fixed files back to staging
+git add .
+
+echo "✅ Pre-commit checks passed"
